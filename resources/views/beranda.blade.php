@@ -55,7 +55,7 @@
         <div class="daftar">
             @foreach ($tipeKamar as $tipe)
                 <article>
-                    <div class="foto" @if($tipe->foto) style="background-image:url('{{ asset($tipe->foto) }}')" @endif></div>
+                    <div class="foto" style="background-image:url('{{ asset('images/'.strtolower($tipe->nama).'.jpg') }}')"></div>
                     <div class="info">
                         <h3>{{ $tipe->nama }}</h3>
                         <p>{{ $tipe->deskripsi }}</p>
