@@ -15,6 +15,7 @@
 <body>
 <main>
     <h1>Data Reservasi</h1>
+    <p><a href="{{ route('kamar.index') }}">Kelola kamar</a></p>
 
     @if (session('pesan'))
         <p><strong>{{ session('pesan') }}</strong></p>
