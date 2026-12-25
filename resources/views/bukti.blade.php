@@ -15,6 +15,7 @@
     <p>Menginap: {{ $reservasi->check_in->format('d/m/Y') }} sampai {{ $reservasi->check_out->format('d/m/Y') }}</p>
     <p>Total: Rp {{ number_format($reservasi->total_harga, 0, ',', '.') }}</p>
     <p>Status: {{ $reservasi->status }}</p>
+        <p>Sarapan pagi: termasuk</p>
     <p><a href="{{ route('beranda') }}">Kembali ke beranda</a></p>
 </main>
 </body>

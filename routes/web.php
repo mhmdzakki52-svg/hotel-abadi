@@ -21,6 +21,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
     Route::patch('/admin/reservasi/{reservasi}', [AdminController::class, 'update'])->name('admin.update');
+        Route::delete('/admin/reservasi/{reservasi}', [AdminController::class, 'destroy'])->name('admin.destroy');
 
     Route::get('/admin/kamar', [KamarController::class, 'index'])->name('kamar.index');
     Route::post('/admin/kamar', [KamarController::class, 'store'])->name('kamar.store');

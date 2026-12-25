@@ -32,4 +32,14 @@ class AdminController extends Controller
 
         return back()->with('pesan', 'Reservasi ' . $reservasi->kode_booking . ' diperbarui.');
     }
+
+    public function destroy(Reservasi $reservasi)
+    {
+        // Hanya tamu yang sudah check-out yang boleh dihapus
+        abort_if($reservasi->status !== 'selesai', 403);
+
+        $reservasi->delete();
+
+        return back()->with('pesan', 'Data reservasi dihapus.');
+    }
 }

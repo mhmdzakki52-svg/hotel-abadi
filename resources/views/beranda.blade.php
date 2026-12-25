@@ -67,7 +67,25 @@
             @endforeach
         </div>
     </section>
+<section class="wadah">
+    <h2>Sarapan pagi</h2>
+    <p>Setiap pemesanan kamar sudah termasuk sarapan pagi dari Hotel Abadi.</p>
 
+    <h2 style="margin-top:56px">Status kamar hari ini</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:12px">
+        @foreach ($daftarKamar as $k)
+            @php
+                $status = $k->status === 'perbaikan' ? 'Perbaikan' : ($k->terisi ? 'Terisi' : 'Kosong');
+                $warna = ['Kosong' => '#1f6b4a', 'Terisi' => '#a32020', 'Perbaikan' => '#7a7a7a'][$status];
+            @endphp
+            <div style="border-top:5px solid {{ $warna }}; background:#fff; padding:12px 20px; min-width:130px">
+                <strong>Kamar {{ $k->nomor }}</strong><br>
+                {{ $k->tipeKamar->nama }}<br>
+                <span style="color:{{ $warna }}; font-weight:700">{{ $status }}</span>
+            </div>
+        @endforeach
+    </div>
+</section>
     <footer>{{ config('app.name') }}</footer>
 </body>
 </html>

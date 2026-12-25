@@ -52,6 +52,13 @@
                             <button name="aksi" value="batal">Batal</button>
                         </form>
                     @endif
+                                        @if ($r->status === 'selesai')
+                        <form method="POST" action="{{ route('admin.destroy', $r) }}" onsubmit="return confirm('Hapus data tamu ini beserta pembayarannya?')">
+                            @csrf
+                            @method('DELETE')
+                            <button style="background:#a32020">Hapus</button>
+                        </form>
+                    @endif
                 </td>
             </tr>
         @empty
